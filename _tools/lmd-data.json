@@ -472,14 +472,20 @@
   "nnn": {
     "id": "000W9R",
     "img_id": "0016IB",
-    "codedescr_en": "",
-    "code": "",
-    "date": "",
+    "codedescr_en": "Central box, in reading order.",
+    "code": "423587916",
+    "date": "2026-11-29 16:00:00",
     "labels": [
       4
     ],
     "tags": [
-      "Sudoku"
+      "Entropy (Theme)",
+      "German Whispers (Variant)",
+      "Kropki",
+      "Parity (Theme)",
+      "Renban (Variant)",
+      "Sudoku",
+      "Thermometers"
     ]
   },
   "number-fever": {

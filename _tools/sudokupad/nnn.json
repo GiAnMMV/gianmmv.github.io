@@ -42,15 +42,15 @@
   "overlays": [
     {"center": [8.5, 0.5], "width": 0.82, "height": 0.82, "thickness": 1.28, "rounded": true, "backgroundColor": "#FFFFFF", "borderColor": "#aaaf"},
     {"center": [6.5, 2.5], "width": 0.82, "height": 0.82, "thickness": 1.28, "rounded": true, "backgroundColor": "#FFFFFF", "borderColor": "#aaaf"},
-    {"center": [6.5, 2], "width": 0.34, "height": 0.34, "thickness": 1.28, "rounded": true, "backgroundColor": "#FFFFFF", "borderColor": "#000000"},
-    {"center": [2.5, 7], "width": 0.34, "height": 0.34, "thickness": 1.28, "rounded": true, "backgroundColor": "#FFFFFF", "borderColor": "#000000"},
+    {"center": [2.5, 3], "width": 0.34, "height": 0.34, "thickness": 1.28, "rounded": true, "backgroundColor": "#FFFFFF", "borderColor": "#000000"},
     {"center": [1, 2.5], "width": 0.34, "height": 0.34, "thickness": 1.28, "rounded": true, "backgroundColor": "#FFFFFF", "borderColor": "#000000"},
     {"center": [8, 6.5], "width": 0.34, "height": 0.34, "thickness": 1.28, "rounded": true, "backgroundColor": "#FFFFFF", "borderColor": "#000000"},
-    {"center": [8, 2.5], "width": 0.34, "height": 0.34, "thickness": 1.28, "rounded": true, "backgroundColor": "#FFFFFF", "borderColor": "#000000"},
-    {"center": [1, 6.5], "width": 0.34, "height": 0.34, "thickness": 1.28, "rounded": true, "backgroundColor": "#FFFFFF", "borderColor": "#000000"},
+    {"center": [6.5, 6], "width": 0.34, "height": 0.34, "thickness": 1.28, "rounded": true, "backgroundColor": "#FFFFFF", "borderColor": "#000000"},
     {"center": [8.5, 3], "width": 0.34, "height": 0.34, "thickness": 1.28, "rounded": true, "backgroundColor": "#FFFFFF", "borderColor": "#000000"},
     {"center": [0.5, 6], "width": 0.34, "height": 0.34, "thickness": 1.28, "rounded": true, "backgroundColor": "#FFFFFF", "borderColor": "#000000"},
     {"center": [8.5, 6], "width": 0.34, "height": 0.34, "thickness": 1.28, "rounded": true, "backgroundColor": "#FFFFFF", "borderColor": "#000000"},
-    {"center": [0.5, 3], "width": 0.34, "height": 0.34, "thickness": 1.28, "rounded": true, "backgroundColor": "#FFFFFF", "borderColor": "#000000"}
+    {"center": [0.5, 3], "width": 0.34, "height": 0.34, "thickness": 1.28, "rounded": true, "backgroundColor": "#FFFFFF", "borderColor": "#000000"},
+    {"center": [0.5, 7], "width": 0.33, "height": 0.33, "rounded": true, "backgroundColor": "#000000"},
+    {"center": [8.5, 2], "width": 0.33, "height": 0.33, "rounded": true, "backgroundColor": "#000000"}
   ]
 }

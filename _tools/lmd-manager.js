@@ -193,7 +193,7 @@ async function uploadPuzzle(slug, params = {}, yml = ymlFromSlug(slug)) {
     return extractedPayload[k];
   };
 
-  for (key in DEFAULTS) {
+  for (const key in DEFAULTS) {
     params[key] = params[key] ?? storedParams[key] ?? (await fromExtractedPayload(key)) ?? DEFAULTS[key];
   }
 

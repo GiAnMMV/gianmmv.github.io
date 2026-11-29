@@ -1,9 +1,9 @@
 ---
 title: Reactor
 creation_date: "2026-11-11"
-order: 51
 difficulty: 3
-sudokupad_url: https://sudokupad.app/kejp2v7w59
+order: 51
+sudokupad_url: https://sudokupad.app/cusnwo9n2p
 lmd_id: 000VZV
 rules:
   - name: Classic Sudoku

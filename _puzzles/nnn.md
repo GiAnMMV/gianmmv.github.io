@@ -3,7 +3,7 @@ title: NNN
 creation_date: "2026-11-28"
 difficulty: 2
 order: 62
-sudokupad_url: https://sudokupad.app/d68iu5dpmu
+sudokupad_url: https://sudokupad.app/lkdqz4o5ma
 lmd_id: 000W9R
 rules:
   - name: Classic Sudoku
@@ -27,5 +27,5 @@ rules:
   - name: Thermometers
     desc: Along thermometers, digits must increase from the bulb.
   - name: Kropki
-    desc: Two digits separated by a white dot are consecutive.
+    desc: Two digits separated by a white dot are consecutive; two digits separated by a black dot have a 1:2 ratio.
 ---

@@ -173,16 +173,18 @@ async function generateOGImage(slug, browser) {
         <style>
           body {
             background: #fff;
-            margin: 0; padding: 2rem; width: 1200px; height: 630px;
+            margin: 0; padding: 2rem; width: ${WIDTH}px; height: ${HEIGHT}px;
             font-family: Arial, sans-serif; box-sizing: border-box;
             font-size: 1.25em;
+            display: flex;
+            flex-direction: column;
           }
           h1 { margin-block: .25em; }
           h1 span { font-size: 1.25rem; font-weight: normal; }
-          .container { display: flex; }
+          .container { display: flex; flex: 1; height: 95%; }
           .left-col { width: 500px; display: flex; justify-content: center; align-items: flex-start; }
           .left-col svg { width: 100%; height: auto; display: block; }
-          .right-col { width: 700px; display: flex; justify-content: center; }
+          .right-col { width: 700px; max-height: 100%; }
           p { display: inline; }
         </style>
       </head>
@@ -197,6 +199,14 @@ async function generateOGImage(slug, browser) {
           </div>
         </div>
       </body>
+      <script>
+        const el = document.querySelector('.right-col');
+        if (el.scrollHeight > el.clientHeight) {
+          el.style.columnCount = '2';
+          el.style.columnGap = '1rem';
+          el.style.columnFill = 'auto';
+        }
+      </script>
       </html>
     `;
 
