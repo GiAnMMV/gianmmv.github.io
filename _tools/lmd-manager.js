@@ -153,8 +153,8 @@ function extractPuzzleForm($form) {
     ) : '',
     labels: Object.keys(payload)
       .reduce((res, l) => {
-        const match = l.match(/(?<=^label_)\d+$/);
-        if (match) res.push(parseInt(match[0]));
+        const match = l.match(/^label_(\d+)$/);
+        if (match) res.push(parseInt(match[1]));
         return res;
       }, []),
     tags: payload.freetags.split(/\s*,\s*/)
