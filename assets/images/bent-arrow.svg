@@ -11,4 +11,23 @@
 
   <path d="M1 0V4M3 0V4M0 1H4M0 3H4" stroke="#000" stroke-width=".015625" fill="none"/>
   <path d="M0 0H4V4H0ZM2 0V4M0 2H4" stroke="#000" stroke-width=".046875" stroke-linejoin="round" fill="none"/>
+
+  <g id="solution" text-anchor="middle" dominant-baseline="central" font-size=".8" font-family="Arial, Helvetica, sans-serif" fill="#1d6ae5" visibility="hidden">
+    <text x="0.5" y="0.5">2</text>
+    <text x="1.5" y="0.5">1</text>
+    <text x="2.5" y="0.5">3</text>
+    <text x="3.5" y="0.5">4</text>
+    <text x="0.5" y="1.5">4</text>
+    <text x="1.5" y="1.5">3</text>
+    <text x="2.5" y="1.5">1</text>
+    <text x="3.5" y="1.5">2</text>
+    <text x="0.5" y="2.5">1</text>
+    <text x="1.5" y="2.5">4</text>
+    <text x="2.5" y="2.5">2</text>
+    <text x="3.5" y="2.5">3</text>
+    <text x="0.5" y="3.5">3</text>
+    <text x="1.5" y="3.5">2</text>
+    <text x="2.5" y="3.5">4</text>
+    <text x="3.5" y="3.5">1</text>
+  </g>
 </svg>

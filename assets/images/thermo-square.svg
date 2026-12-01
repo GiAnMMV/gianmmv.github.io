@@ -21,4 +21,43 @@
     M4.08.08H5.92V2.92H4.08Z
     M4.08 3.08H5.92V5.92H4.08Z
   "/>
+
+  <g id="solution" text-anchor="middle" dominant-baseline="central" font-size=".8" font-family="Arial, Helvetica, sans-serif" fill="#1d6ae5" visibility="hidden">
+    <text x="0.5" y="0.5">4</text>
+    <text x="1.5" y="0.5">6</text>
+    <text x="2.5" y="0.5">3</text>
+    <text x="3.5" y="0.5">2</text>
+    <text x="4.5" y="0.5">1</text>
+    <text x="5.5" y="0.5">5</text>
+    <text x="0.5" y="1.5">5</text>
+    <text x="1.5" y="1.5">2</text>
+    <text x="2.5" y="1.5">1</text>
+    <text x="3.5" y="1.5">4</text>
+    <text x="4.5" y="1.5">3</text>
+    <text x="5.5" y="1.5">6</text>
+    <text x="0.5" y="2.5">1</text>
+    <text x="1.5" y="2.5">3</text>
+    <text x="2.5" y="2.5">5</text>
+    <text x="3.5" y="2.5">6</text>
+    <text x="4.5" y="2.5">2</text>
+    <text x="5.5" y="2.5">4</text>
+    <text x="0.5" y="3.5">6</text>
+    <text x="1.5" y="3.5">4</text>
+    <text x="2.5" y="3.5">2</text>
+    <text x="3.5" y="3.5">1</text>
+    <text x="4.5" y="3.5">5</text>
+    <text x="5.5" y="3.5">3</text>
+    <text x="0.5" y="4.5">2</text>
+    <text x="1.5" y="4.5">5</text>
+    <text x="2.5" y="4.5">6</text>
+    <text x="3.5" y="4.5">3</text>
+    <text x="4.5" y="4.5">4</text>
+    <text x="5.5" y="4.5">1</text>
+    <text x="0.5" y="5.5">3</text>
+    <text x="1.5" y="5.5">1</text>
+    <text x="2.5" y="5.5">4</text>
+    <text x="3.5" y="5.5">5</text>
+    <text x="4.5" y="5.5">6</text>
+    <text x="5.5" y="5.5">2</text>
+  </g>
 </svg>

@@ -70,6 +70,13 @@ layout: default
   #lang-selector {
     align-self: flex-start;
   }
+
+  #sudoku-object {
+    width: 100%;
+    height: auto;
+    display: block;
+    pointer-events: none;
+  }
 </style>
 
 <article class="project-detail">
@@ -92,8 +99,20 @@ layout: default
     </span>
   </p>
   <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start;">
-    <div style="flex: 1 1 300px; max-width: 416px;">
-      <img src="{% include puzzle-image.html puzzle=page %}" style="width: 100%; height: auto; display: block;" alt="{{ page.title }}" />
+    <div style="flex: 1 1 300px; max-width: 416px; text-align: center;">
+      <object id="sudoku-object" type="image/svg+xml" data="{{ page.slug | prepend: '/assets/images/' | append: '.svg' }}"></object>
+      <button class="btn" style="margin-top: 1rem;" onclick="
+        const sudoku = document.getElementById('sudoku-object');
+        if (sudoku.classList.contains('revealed')) {
+          sudoku.contentDocument.getElementById('solution').setAttribute('visibility', 'hidden');
+          sudoku.classList.remove('revealed');
+          this.innerText = 'Show Solution';
+        } else {
+          sudoku.contentDocument.getElementById('solution').setAttribute('visibility', 'visible');
+          sudoku.classList.add('revealed');
+          this.innerText = 'Hide Solution';
+        }
+      ">Show Solution</button>
     </div>
 
 

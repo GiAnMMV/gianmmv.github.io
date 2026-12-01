@@ -1,7 +1,7 @@
 ---
 title: Sparkler
 creation_date: "2026-11-30"
-difficulty: 3
+difficulty: 2
 order: 63
 sudokupad_url: https://sudokupad.app/ndt803x18s
 lmd_id: 000WAM

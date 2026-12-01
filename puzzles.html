@@ -145,10 +145,10 @@ permalink: /puzzles/
 
     let html = '';
     for (const puzzle of puzzles.slice((page - 1) * itemsPerPage, page * itemsPerPage)) {
-      const [slug, title, dateTime, dateText, order, imageSrc, difficulty] = puzzle;
+      const [slug, title, dateTime, dateText, order, difficulty] = puzzle;
       html += `
         <a class="puzzle-card" href="/puzzles/${slug}/">
-          <img src="${imageSrc}" alt="${title}">
+          <img src="${'/assets/images/' + slug + '.svg'}" alt="${title}">
           <h3>${title}</h3>
           <time datetime="${dateTime}">${dateText}</time>
           <span>${'\u2605'.repeat(difficulty).padEnd(5, '\u2606')}</span>
