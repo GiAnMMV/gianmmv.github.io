@@ -3,7 +3,7 @@ title: Thermo Antenna
 creation_date: "2026-11-23"
 difficulty: 2
 order: 59
-sudokupad_url: https://sudokupad.app/q7q3f9qw2r
+sudokupad_url: https://sudokupad.app/cakuii6zqo
 lmd_id: 000W74
 rules:
   - name: Classic Sudoku

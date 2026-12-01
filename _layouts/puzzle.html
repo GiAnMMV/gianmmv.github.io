@@ -98,8 +98,8 @@ layout: default
     {%- for i in (1..empty_stars) -%}☆{%- endfor -%}
     </span>
   </p>
-  <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start;">
-    <div style="flex: 1 1 300px; max-width: 416px; text-align: center;">
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; align-items: flex-start;">
+    <div style="flex: 1 1 300px; max-width: 416px; display: flex; flex-direction: column; align-items: center;">
       <object id="sudoku-object" type="image/svg+xml" data="{{ page.slug | prepend: '/assets/images/' | append: '.svg' }}"></object>
       <button class="btn" style="margin-top: 1rem;" onclick="
         const sudoku = document.getElementById('sudoku-object');
