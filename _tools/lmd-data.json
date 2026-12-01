@@ -565,6 +565,23 @@
       "Sudoku"
     ]
   },
+  "pink-panther": {
+    "id": "000WBU",
+    "img_id": "0016KU",
+    "codedescr": "Mittelblock, in Leserichtung.",
+    "codedescr_en": "Central box, in reading order.",
+    "code": "768915423",
+    "date": "",
+    "labels": [
+      4
+    ],
+    "tags": [
+      "Arrows",
+      "Palindrome (Variant)",
+      "Renban (Variant)",
+      "Sudoku"
+    ]
+  },
   "pinwheel": {
     "id": "000UZ1",
     "img_id": "0014RS",

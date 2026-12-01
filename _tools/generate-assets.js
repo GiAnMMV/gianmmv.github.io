@@ -226,25 +226,23 @@ async function generateOGImage(slug, browser) {
   }
 }
 
-function addSolutionToSvgs() {
-  for (const slug of allSlugs) {
-    const puzzle = JSON.parse(fs.readFileSync(ROOT_DIR + '\\_tools\\sudokupad\\' + slug + '.json'));
-    const solution = puzzle.metadata.solution;
-    const w = puzzle.cells[0].length;
+function addSolutionToSvg(slug) {
+  const puzzle = JSON.parse(fs.readFileSync(ROOT_DIR + '\\_tools\\sudokupad\\' + slug + '.json'));
+  const solution = puzzle.metadata.solution;
+  const w = puzzle.cells[0].length;
 
-    const res = ['', '  <g id="solution" text-anchor="middle" dominant-baseline="central" font-size=".8" font-family="Arial, Helvetica, sans-serif" fill="#1d6ae5" visibility="hidden">'];
-    [...solution].forEach((v, i) => {
-      const x = i%w, y = Math.floor(i/w);
-      if (puzzle.cells[y][x].value) return;
-      res.push(`    <text x="${x+.5}" y="${y+.5}">${v}</text>`);
-    });
-    res.push('  </g>');
+  const res = ['', '', '  <g id="solution" text-anchor="middle" dominant-baseline="central" font-size=".8" font-family="Arial, Helvetica, sans-serif" fill="#1d6ae5" visibility="hidden">'];
+  [...solution].forEach((v, i) => {
+    const x = i % w, y = Math.floor(i / w);
+    if (puzzle.cells[y][x].value) return;
+    res.push(`    <text x="${x + .5}" y="${y + .5}">${v}</text>`);
+  });
+  res.push('  </g>');
 
-    const svg = fs.readFileSync(ROOT_DIR + `\\assets\\images\\${slug}.svg`, 'utf-8')
-      .replace(/(?=<\/svg>)/, res.join('\r\n') + '\r\n');
-    
-    fs.writeFileSync(ROOT_DIR + `\\assets\\images\\${slug}.svg`, svg, 'utf-8');
-  }
+  const svg = fs.readFileSync(ROOT_DIR + `\\assets\\images\\${slug}.svg`, 'utf-8')
+    .replace(/\s+<g id="solution".+?<\/g>\s+|(?=<\/svg>)/s, res.join('\r\n') + '\r\n');
+
+  fs.writeFileSync(ROOT_DIR + `\\assets\\images\\${slug}.svg`, svg, 'utf-8');
 }
 
 async function main() {
@@ -287,6 +285,7 @@ async function main() {
 
   if (linkSlugsToProcess.length > 0) {
     for (const slug of linkSlugsToProcess) {
+      addSolutionToSvg(slug);
       await processSingleLink(slug);
     }
   }
