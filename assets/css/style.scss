@@ -39,7 +39,7 @@
 .btn {
   position: relative;
   padding: .5rem .75rem;
-  line-height: 1.25;
+  line-height: normal;
   background-color: #fff;
   border: 1px solid #dee2e6;
   color: #0056b3;
@@ -99,6 +99,20 @@
 .btn-bar > .btn.disabled {
   color: #606c71;
   cursor: not-allowed;
+}
+
+.btn-bar > input.btn[type="number"] {
+  color: #606c71;
+  field-sizing: content;
+}
+
+.btn-bar > input.btn[type="number"]::-webkit-outer-spin-button,
+.btn-bar > input.btn[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.btn-bar > input.btn[type="number"] {
+  -moz-appearance: textfield;
 }
 
 .btn-bar > .btn:first-child {

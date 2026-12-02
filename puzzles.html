@@ -162,6 +162,10 @@ permalink: /puzzles/
   }
 
   function changePage(p) {
+    p = parseInt(p);
+    if (isNaN(p)) return;
+    if (p < 1 || p > maxPage) return;
+
     page = p;
     if (p === 1) {
       urlParams.delete("page");
@@ -192,6 +196,27 @@ permalink: /puzzles/
       bar.appendChild(button);
     };
 
+    const addEllipsis = () => {
+      const input = document.createElement('input');
+      input.className = 'btn';
+      input.type = 'number';
+      input.min = 1;
+      input.max = maxPage;
+      input.placeholder = '\u2026';
+      
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.keyCode === 13) {
+          e.preventDefault();
+          changePage(input.value);
+          updateURL();
+          updateCards();
+          updatePagination();
+        }
+      });
+
+      bar.appendChild(input);
+    }
+
     if (pagination.prev !== null) {
       addItem('\u00AB', pagination.prev);
     }
@@ -200,7 +225,7 @@ permalink: /puzzles/
       if (p === page) {
         addItem(p, null, { isActive: true });
       } else if (p === "e") {
-        addItem('\u2026', null, { isDisabled: true });
+        addEllipsis();
       } else {
         addItem(p, p);
       }
