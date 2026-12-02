@@ -158,13 +158,19 @@ permalink: /puzzles/
     div.innerHTML = html;
 
     const p = document.getElementById('shown-puzzles-count');
-    if (p) p.innerText = `Showing puzzles ${(page - 1) * itemsPerPage + 1}-${Math.min(page * itemsPerPage, puzzles.length)} of ${puzzles.length}`;
+    if (p) {
+      if (itemsPerPage === 1)
+        p.innerText = `Showing puzzle ${page} of ${puzzles.length}`;
+      else
+        p.innerText = `Showing puzzles ${(page - 1) * itemsPerPage + 1}-${Math.min(page * itemsPerPage, puzzles.length)} of ${puzzles.length}`;
+    }
   }
 
   function changePage(p) {
     p = parseInt(p);
     if (isNaN(p)) return;
-    if (p < 1 || p > maxPage) return;
+    if (p < 1) p = 1;
+    if (p > maxPage) p = maxPage;
 
     page = p;
     if (p === 1) {
@@ -178,13 +184,12 @@ permalink: /puzzles/
     const bar = document.createElement('span');
     bar.className = 'btn-bar';
 
-    const addItem = (text, newPage, { isActive = false, isDisabled = false } = {}) => {
+    const addItem = (newPage, text=newPage, isActive = false) => {
       const button = document.createElement('button');
       button.className = 'btn';
       if (isActive) button.classList.add('active');
-      if (isDisabled) button.classList.add('disabled');
       button.innerText = text;
-      if (newPage) {
+      if (!isActive) {
         button.addEventListener("click", (e) => {
           changePage(newPage);
           updateURL();
@@ -218,21 +223,21 @@ permalink: /puzzles/
     }
 
     if (pagination.prev !== null) {
-      addItem('\u00AB', pagination.prev);
+      addItem(pagination.prev, '\u00AB');
     }
 
     for (const p of pagination.items) {
       if (p === page) {
-        addItem(p, null, { isActive: true });
+        addItem(p, p, true);
       } else if (p === "e") {
         addEllipsis();
       } else {
-        addItem(p, p);
+        addItem(p);
       }
     }
 
     if (pagination.next !== null) {
-      addItem('\u00BB', pagination.next);
+      addItem(pagination.next, '\u00BB');
     }
 
     return bar;
@@ -270,6 +275,10 @@ permalink: /puzzles/
   }
 
   function changeItemsPerPage(l) {
+    l = Number(l);
+    if (isNaN(l)) return;
+    if (l < 1) l = 1;
+
     itemsPerPage = l;
     maxPage = Math.ceil(puzzles.length / itemsPerPage);
     if (l === Number.MAX_VALUE)
@@ -290,21 +299,45 @@ permalink: /puzzles/
 
       const button = document.createElement('button');
       button.className = 'btn';
-      if (active) button.classList.add('active');
       button.innerText = n;
-      button.addEventListener("click", (e) => {
-        if (active)
-          return;
-        changeItemsPerPage(v);
-        changePage(1);
-        updateURL();
-        updateLimitBar();
-        updateCards();
-        updatePagination();
-      });
+      if (active)
+        button.classList.add('active');
+      else {
+        button.addEventListener("click", (e) => {
+          changeItemsPerPage(v);
+          changePage(1);
+          updateURL();
+          updateLimitBar();
+          updateCards();
+          updatePagination();
+        });
+      }
 
       return button;
     };
+
+    const generateLimitInput = () => {
+      const input = document.createElement('input');
+      input.className = 'btn';
+      input.type = 'number';
+      input.min = 1;
+      input.max = maxPage;
+      input.placeholder = 'Other';
+      
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.keyCode === 13) {
+          e.preventDefault();
+          changeItemsPerPage(input.value);
+          changePage(1);
+          updateURL();
+          updateLimitBar();
+          updateCards();
+          updatePagination();
+        }
+      });
+
+      return input;
+    }
 
     const values = [10, 20, 50];
     if (!values.includes(itemsPerPage) && itemsPerPage !== Number.MAX_VALUE) {
@@ -327,6 +360,7 @@ permalink: /puzzles/
     for (const v of values) {
       bar.appendChild(generateLimitButton(v));
     }
+    bar.appendChild(generateLimitInput());
     bar.appendChild(generateLimitButton(Number.MAX_VALUE, "Show All"));
   }
 
