@@ -66,7 +66,7 @@ permalink: /puzzles/
 
 <p><a href="/puzzles/noscript/">Switch to List View</a></p>
 
-<div id="paginator-top" style="margin-bottom: 1rem;"></div>
+<span id="paginator-top" class="btn-bar" style="margin-bottom: 1rem;"></span>
 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
   <div>
     <span>Sort by </span>
@@ -79,8 +79,11 @@ permalink: /puzzles/
 </div>
 <div id="puzzle-container" class="puzzle-grid" style="margin-top: 1rem;"></div>
 <p id="shown-puzzles-count"></p>
-<div id="limit-selector"></div>
-<div id="paginator-bottom" style="margin-top: 1rem;"></div>
+<div>
+  <span>Puzzles per page: </span>
+  <span id="limit-selector" class="btn-bar" style="justify-content: left; display: inline-flex;"></span>
+</div>
+<span id="paginator-bottom" class="btn-bar" style="margin-top: 1rem;"></span>
 
 <noscript>
   <meta http-equiv="refresh" content="0;url=/puzzles/noscript/">
@@ -94,7 +97,7 @@ permalink: /puzzles/
     window.history.replaceState({}, '', window.location.pathname + (uri ? "?" + uri : ""));
   }
 
-  function paginate({ current, max }) {
+  function paginate(current, max) {
     if (!current || !max) return null;
 
     current = Math.max(1, Math.min(current, max));
@@ -123,7 +126,7 @@ permalink: /puzzles/
     if (right === max - 2) right = max - 1;
 
     if (left > 2) {
-      items.push('e');
+      items.push([2, left-1]);
     }
 
     for (let i = left; i <= right; i++) {
@@ -131,7 +134,7 @@ permalink: /puzzles/
     }
 
     if (right < max - 1) {
-      items.push('e');
+      items.push([right+1, max-1]);
     }
 
     items.push(max);
@@ -143,8 +146,12 @@ permalink: /puzzles/
     const div = document.getElementById('puzzle-container');
     if (!div) return;
 
+    const step = itemsPerPage*1 || puzzles.length;
+    const first = (page - 1) * step;
+    const last = Math.min(first + step, puzzles.length);
+
     let html = '';
-    for (const puzzle of puzzles.slice((page - 1) * itemsPerPage, page * itemsPerPage)) {
+    for (const puzzle of puzzles.slice(first, last)) {
       const [slug, title, dateTime, dateText, order, difficulty] = puzzle;
       html += `
         <a class="puzzle-card" href="/puzzles/${slug}/">
@@ -159,10 +166,10 @@ permalink: /puzzles/
 
     const p = document.getElementById('shown-puzzles-count');
     if (p) {
-      if (itemsPerPage === 1)
-        p.innerText = `Showing puzzle ${page} of ${puzzles.length}`;
+      if (last - first === 1)
+        p.innerText = `Showing puzzle ${first+1} of ${puzzles.length}`;
       else
-        p.innerText = `Showing puzzles ${(page - 1) * itemsPerPage + 1}-${Math.min(page * itemsPerPage, puzzles.length)} of ${puzzles.length}`;
+        p.innerText = `Showing puzzles ${first+1}-${last} of ${puzzles.length}`;
     }
   }
 
@@ -180,17 +187,53 @@ permalink: /puzzles/
     urlParams.set("page", p);
   }
 
-  function createPaginationDOM(pagination) {
-    const bar = document.createElement('span');
-    bar.className = 'btn-bar';
+  function createInput(min, max, text, onEnter) {
+    const input = document.createElement('input');
+    input.className = 'btn';
+    input.type = 'number';
+    input.min = min;
+    input.max = max;
+    input.placeholder = text;
+    
+    input.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.keyCode === 13) && e.target.value) {
+        e.preventDefault();
+        onEnter(e);
+      }
+    });
 
-    const addItem = (newPage, text=newPage, isActive = false) => {
+    input.addEventListener('input', e => {
+      if (e.target.validity.rangeUnderflow)
+        e.target.value = e.target.min;
+      else if (e.target.validity.rangeOverflow)
+        e.target.value = e.target.max;
+      else if (!e.target.validity.valid)
+        e.preventDefault();
+    });
+
+    input.addEventListener('focus', e => {
+      e.target.value = e.target.min;
+      e.target.select();
+    });
+
+    input.addEventListener('focusout', e => {
+      e.target.value = '';
+    });
+
+    return input;
+  }
+
+  function populatePaginationBar(bar, pagination) {
+    bar.replaceChildren();
+    if (maxPage <= 1) return;
+
+    const addButton = (newPage, text = newPage, isActive = false) => {
       const button = document.createElement('button');
       button.className = 'btn';
       if (isActive) button.classList.add('active');
       button.innerText = text;
       if (!isActive) {
-        button.addEventListener("click", (e) => {
+        button.addEventListener("click", e => {
           changePage(newPage);
           updateURL();
           updateCards();
@@ -201,69 +244,50 @@ permalink: /puzzles/
       bar.appendChild(button);
     };
 
-    const addEllipsis = () => {
-      const input = document.createElement('input');
-      input.className = 'btn';
-      input.type = 'number';
-      input.min = 1;
-      input.max = maxPage;
-      input.placeholder = '\u2026';
-      
-      input.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.keyCode === 13) {
-          e.preventDefault();
-          changePage(input.value);
+    if (pagination.prev !== null)
+      addButton(pagination.prev, '\u00AB');
+
+    for (const p of pagination.items) {
+      if (p === page)
+        addButton(p, p, true);
+      else if (typeof p === 'object')
+        bar.appendChild(createInput(p[0], p[1], '\u2026', e => {
+          changePage(e.target.value);
           updateURL();
           updateCards();
           updatePagination();
-        }
-      });
-
-      bar.appendChild(input);
+        }));
+      else
+        addButton(p);
     }
 
-    if (pagination.prev !== null) {
-      addItem(pagination.prev, '\u00AB');
-    }
-
-    for (const p of pagination.items) {
-      if (p === page) {
-        addItem(p, p, true);
-      } else if (p === "e") {
-        addEllipsis();
-      } else {
-        addItem(p);
-      }
-    }
-
-    if (pagination.next !== null) {
-      addItem(pagination.next, '\u00BB');
-    }
-
-    return bar;
+    if (pagination.next !== null)
+      addButton(pagination.next, '\u00BB');
   }
 
   function updatePagination() {
-    const topPag = document.getElementById('paginator-top') || document.querySelector('main');
-    const bottomPag = document.getElementById('paginator-bottom') || document.querySelector('main');
+    const topPag = document.getElementById('paginator-top');
+    const bottomPag = document.getElementById('paginator-bottom');
     if (!topPag || !bottomPag) return;
-    if (maxPage > 1) {
-      const pagination = paginate({ current: page, max: maxPage });
-      topPag.replaceChildren(createPaginationDOM(pagination));
-      bottomPag.replaceChildren(createPaginationDOM(pagination));
-    } else {
-      topPag.replaceChildren();
-      bottomPag.replaceChildren();
-    }
+
+    const pagination = paginate(page, maxPage);
+    populatePaginationBar(topPag, pagination);
+    populatePaginationBar(bottomPag, pagination);
   }
 
   function sortPuzzles() {
-    if (sortRule === "name") {
-      urlParams.set("sort", sortRule);
-      puzzles.sort((a, b) => a[1].localeCompare(b[1]));
-    } else if (sortRule === "date") {
-      urlParams.delete("sort");
-      puzzles.sort((a, b) => a[4] - b[4]);
+    switch (sortRule) {
+      case "date":
+        urlParams.delete("sort");
+        puzzles.sort((a, b) => a[4] - b[4]);
+        break;
+      case "name":
+        urlParams.set("sort", sortRule);
+        puzzles.sort((a, b) => a[1].localeCompare(b[1]));
+        break;
+      case "dif":
+        urlParams.set("sort", sortRule);
+        puzzles.sort((a, b) => a[5] - b[5] || a[4] - b[4]);
     }
 
     if (sortOrder === "asc")
@@ -275,23 +299,24 @@ permalink: /puzzles/
   }
 
   function changeItemsPerPage(l) {
-    l = Number(l);
-    if (isNaN(l)) return;
-    if (l < 1) l = 1;
-
-    itemsPerPage = l;
-    maxPage = Math.ceil(puzzles.length / itemsPerPage);
-    if (l === Number.MAX_VALUE)
-      urlParams.set("limit", "max");
-    else if (l === 20)
+    if (l === 'max')
+      maxPage = 1;
+    else {
+      l = parseInt(l);
+      if (isNaN(l)) return;
+      if (l < 1) l = 1;
+      maxPage = Math.ceil(puzzles.length / l);
+    }
+    if (l === 20)
       urlParams.delete("limit");
     else
       urlParams.set("limit", l);
+    itemsPerPage = l;
   }
 
   function updateLimitBar() {
-    const container = document.getElementById('limit-selector') || document.querySelector('main');
-    if (!container) return;
+    const bar = document.getElementById('limit-selector');
+    if (!bar) return;
 
     const generateLimitButton = (v, n = null) => {
       if (n === null) n = v;
@@ -316,67 +341,33 @@ permalink: /puzzles/
       return button;
     };
 
-    const generateLimitInput = () => {
-      const input = document.createElement('input');
-      input.className = 'btn';
-      input.type = 'number';
-      input.min = 1;
-      input.max = maxPage;
-      input.placeholder = 'Other';
-      
-      input.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.keyCode === 13) {
-          e.preventDefault();
-          changeItemsPerPage(input.value);
-          changePage(1);
-          updateURL();
-          updateLimitBar();
-          updateCards();
-          updatePagination();
-        }
-      });
-
-      return input;
-    }
-
     const values = [10, 20, 50];
-    if (!values.includes(itemsPerPage) && itemsPerPage !== Number.MAX_VALUE) {
+    if (!values.includes(itemsPerPage) && itemsPerPage !== 'max') {
       values.push(itemsPerPage);
       values.sort((a, b) => a - b);
     }
 
-    container.replaceChildren();
-
-    const span = document.createElement("span");
-    span.innerText = "Puzzles per page: ";
-    container.appendChild(span);
-
-    const bar = document.createElement("span");
-    bar.className = "btn-bar";
-    bar.style.justifyContent = "left";
-    bar.style.display = "inline-flex";
-    container.appendChild(bar);
+    bar.replaceChildren();
 
     for (const v of values) {
       bar.appendChild(generateLimitButton(v));
     }
-    bar.appendChild(generateLimitInput());
-    bar.appendChild(generateLimitButton(Number.MAX_VALUE, "Show All"));
+    bar.appendChild(generateLimitButton('max', "Show All"));
+    bar.appendChild(createInput(1, puzzles.length, 'Other', e => {
+      changeItemsPerPage(e.target.value);
+      changePage(1);
+      updateURL();
+      updateLimitBar();
+      updateCards();
+      updatePagination();
+    }));
   }
 
   const urlParams = new URLSearchParams(window.location.search);
 
-  let itemsPerPage = urlParams.get("limit");
-  if (itemsPerPage === "max")
-    itemsPerPage = Number.MAX_VALUE;
-  else
-    itemsPerPage = Math.max(parseInt(itemsPerPage), 0) || 20;
-
-  let page = parseInt(urlParams.get("page"));
-  if (isNaN(page)) page = 1;
-  page = Math.max(page, 1);
-
+  let itemsPerPage = 20;
   let maxPage;
+  let page = 1;
 
   let sortRule = urlParams.get("sort");
   if (sortRule !== "date")
@@ -397,10 +388,12 @@ permalink: /puzzles/
       puzzles.push(...(await response.json()));
     } catch (error) {
       console.error("Loading error: ", error);
+      window.location.replace('/puzzles/noscript/');
     }
 
     maxPage = Math.ceil(puzzles.length / itemsPerPage);
-    page = Math.min(page, maxPage);
+    changeItemsPerPage(urlParams.get("limit"));
+    changePage(urlParams.get("page"));
 
     sortPuzzles();
     updatePagination();
@@ -448,6 +441,7 @@ permalink: /puzzles/
         const bar = document.getElementById('sort-manager-type');
         bar.appendChild(generateSortButton("sort", "date", "Date"));
         bar.appendChild(generateSortButton("sort", "name", "Name"));
+        bar.appendChild(generateSortButton("sort", "dif", "Difficulty"));
       }
       {
         const bar = document.getElementById('sort-manager-order');
