@@ -284,10 +284,6 @@ permalink: /puzzles/
       case "name":
         urlParams.set("sort", sortRule);
         puzzles.sort((a, b) => a[1].localeCompare(b[1]));
-        break;
-      case "dif":
-        urlParams.set("sort", sortRule);
-        puzzles.sort((a, b) => a[5] - b[5] || a[4] - b[4]);
     }
 
     if (sortOrder === "asc")
@@ -441,7 +437,6 @@ permalink: /puzzles/
         const bar = document.getElementById('sort-manager-type');
         bar.appendChild(generateSortButton("sort", "date", "Date"));
         bar.appendChild(generateSortButton("sort", "name", "Name"));
-        bar.appendChild(generateSortButton("sort", "dif", "Difficulty"));
       }
       {
         const bar = document.getElementById('sort-manager-order');
