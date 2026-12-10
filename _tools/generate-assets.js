@@ -5,6 +5,7 @@ const puppeteer = require('puppeteer-core');
 const { marked } = require('marked');
 const { load: ymlLoad, dump: ymlDump } = require('js-yaml');
 const { load: cheerioLoad } = require('cheerio');
+const { setTimeout } = require('timers/promises');
 
 const { getPuzzleId } = require('./sudokupad-id-generator.js');
 
@@ -27,6 +28,13 @@ const YML_KEYS = [
   "lmd_id",
   "rules"
 ]
+
+let fetchTimer = Date.now();
+async function timedFetch(...args) {
+  await setTimeout(Math.max(fetchTimer - Date.now(), 0));
+  fetchTimer = Date.now() + 5000 + Math.floor(5*(Math.random()*2-1));
+  return await fetch(...args);
+}
 
 function ymlFromSlug(slug) {
   if (!slug) throw new Error('Slug must be defined.');
@@ -82,10 +90,9 @@ function getChangedSlugs() {
 }
 
 function rulesToPlain(slug, yml = ymlFromSlug(slug)) {
-  const { rules } = yml;
-  const rules_html = marked(rules.map(r => `${r.name}: ${r.desc}`).join('\n\n'))
+  const rules_html = marked(yml.rules)
     .replace(/^\s+|\s+$/gm, '')
-    .replace(/[\r\n]+/g, '')
+    .replace(/[\r\n]+/g, '');
 
   const $ = cheerioLoad(rules_html);
 
@@ -112,12 +119,15 @@ function rulesToPlain(slug, yml = ymlFromSlug(slug)) {
 
 async function getShortLink(jsonData) {
   try {
-    const response = await fetch('https://sudokupad.app/admin/createlink', {
+    const response = await timedFetch('https://sudokupad.app/admin/createlink', {
       method: 'POST',
-      body: '{"puzzle":"' + getPuzzleId(jsonData) + '"}'
+      body: `{"puzzle":"${getPuzzleId(jsonData)}"}`
     }).then(h => h.json());
-    if (response.result === "success" && response.shortid)
-      return "https://sudokupad.app/" + response.shortid;
+    if (response.result === "success" && response.shortid) {
+      const link = "https://sudokupad.app/" + response.shortid;
+      console.log(`Generated short URL for ${slug}: ${link}`);
+      return link;
+    }
     else {
       console.log(response.result);
       throw new Error("No short URL could be generated")
@@ -137,7 +147,6 @@ async function processSingleLink(slug) {
 
   if (!fs.existsSync(jsonPath) || !fs.existsSync(mdPath)) return;
 
-  console.log(`[Link] Generating short link for ${slug}...`);
   const jsonData = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
   {
     const m = jsonData.metadata;
@@ -163,8 +172,6 @@ async function generateOGImage(slug, browser) {
 
     const cleanSvg = fs.readFileSync(path.join(imgDir, slug + '.svg'), 'utf-8').trim();
     const yml = ymlLoad(fs.readFileSync(path.join(puzzlesDir, slug + '.md'), 'utf-8').trim().slice(0, -3));
-
-    const rules_html = marked(yml.rules.map(r => `- **${r.name}:** ` + r.desc.replaceAll('\n', '\n    ')).join("\n"));
 
     const fullHtml = `
       <!DOCTYPE html>
@@ -195,7 +202,7 @@ async function generateOGImage(slug, browser) {
             ${cleanSvg}
           </div>
           <div class="right-col">
-            ${rules_html}
+            ${marked(yml.rules)}
           </div>
         </div>
       </body>
@@ -315,5 +322,5 @@ if (require.main === module) {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { ymlFromSlug, writeYml };
+  module.exports = { timedFetch, ymlFromSlug, writeYml };
 }

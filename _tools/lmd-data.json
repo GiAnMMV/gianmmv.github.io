@@ -367,13 +367,15 @@
   "impure-gem": {
     "id": "000WHF",
     "img_id": "0016QO",
-    "codedescr_en": "",
-    "code": "",
+    "codedescr_en": "Row 9, left to right.",
+    "code": "314965278",
     "date": "",
     "labels": [
       4
     ],
     "tags": [
+      "German Whispers (Variant)",
+      "Region Sum Lines (Variant)",
       "Sudoku"
     ]
   },
@@ -553,13 +555,18 @@
   "pear": {
     "id": "000VRZ",
     "img_id": "0015VO",
-    "code": [
-      "",
-      ""
-    ],
+    "codedescr_en": "Row 9, left to right.",
+    "code": "754938621",
     "date": "",
-    "labels": [],
-    "tags": ""
+    "labels": [
+      4
+    ],
+    "tags": [
+      "German Whispers (Variant)",
+      "Kropki",
+      "Parity (Theme)",
+      "Sudoku"
+    ]
   },
   "pine-tree": {
     "id": "000VDM",

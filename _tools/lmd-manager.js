@@ -4,9 +4,8 @@ const { parseArgs } = require('util');
 const { load: cheerioLoad } = require('cheerio');
 const { marked } = require('marked');
 const { Resvg } = require('@resvg/resvg-js');
-const { setTimeout } = require('timers/promises');
 
-const { ymlFromSlug, writeYml } = require('./generate-assets.js');
+const { timedFetch, ymlFromSlug, writeYml } = require('./generate-assets.js');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 
@@ -23,20 +22,15 @@ async function sessionFetchCheerio(url, options = {}) {
   return $;
 }
 
-let fetchTimer = Date.now();
 async function sessionFetch(url, options = {}) {
   const headers = {
     ...options.headers,
     'Cookie': `lm_data=${process.env.LMD_COOKIE_ID}; lm_lang=en`
   };
 
-  await setTimeout(Math.max(fetchTimer - Date.now(), 0));
-
-  const postResponse = await fetch(url, { ...options, headers });
+  const postResponse = await timedFetch(url, { ...options, headers });
   if (!postResponse.ok)
     throw new Error(`HTTP request failed with status ${postResponse.status}`);
-
-  fetchTimer = Date.now() + 5000;
 
   return postResponse;
 }
@@ -69,7 +63,7 @@ function generateHtml(slug, imgCode, yml = ymlFromSlug(slug), lang = '') {
     .replaceAll('>', "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
-  const rules_html = marked(rules.map(r => `- **${r.name}:** ` + r.desc.replaceAll('\n', '\n    ')).join('\n'))
+  const rules_html = marked(rules)
     .replace(/<\/?p *>/g, '')
     .replaceAll('<li>', '<li style="max-width:100%">');
 

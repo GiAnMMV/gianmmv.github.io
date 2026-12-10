@@ -63,7 +63,7 @@ layout: default
     font-size: 1rem;
   }
 
-  .rule p {
+  .rules p {
     display: inline;
   }
 
@@ -128,13 +128,7 @@ layout: default
           {%- endif %}
           <div class="rules" lang="{{ lang_code }}"{{ visibility }}>
             <h2>{{ site.data.terms.rules[lang_code] }}:</h2>
-            <ul>
-            {%- for rule in page[item] %}
-              <span class="rule">
-                <li><strong>{{ rule.name }}:</strong> {{ rule.desc | markdownify }}</li>
-              </span>
-            {%- endfor %}
-            </ul>
+            {{ page[item] | markdownify }}
           </div>
         {%- endif -%}
       {%- endfor %}
