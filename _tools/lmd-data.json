@@ -473,6 +473,23 @@
       "Sudoku"
     ]
   },
+  "nerve-centre": {
+    "id": "000WKY",
+    "img_id": "0016VA",
+    "codedescr": "Zeile 1, von links nach rechts.",
+    "codedescr_en": "Row 1, left to right.",
+    "code": "247618935",
+    "date": "",
+    "labels": [
+      4
+    ],
+    "tags": [
+      "Arrows",
+      "Arrows (Variant)",
+      "Entropy (Theme)",
+      "Sudoku"
+    ]
+  },
   "nine-ate-seven-the-revenge-of-nine": {
     "id": "000VW6",
     "img_id": "00160Y",

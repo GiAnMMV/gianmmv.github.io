@@ -125,7 +125,7 @@ async function getShortLink(jsonData) {
     }).then(h => h.json());
     if (response.result === "success" && response.shortid) {
       const link = "https://sudokupad.app/" + response.shortid;
-      console.log(`Generated short URL for ${slug}: ${link}`);
+      console.log(`Generated short URL: ${link}`);
       return link;
     }
     else {

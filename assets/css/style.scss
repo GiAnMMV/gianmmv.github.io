@@ -85,33 +85,34 @@
   margin-top: auto;
 }
 
-.btn-bar > .btn:hover {
-  background-color: #e9ecef;
-}
-
-.btn-bar > .btn.active {
+.btn.active {
   z-index: 1;
   color: #fff;
   background-color: #0056b3;
   border-color: #0056b3;
 }
 
-.btn-bar > .btn.disabled {
+.btn.active:hover {
+  background-color: #004085;
+  border-color: #004085;
+}
+
+.btn.disabled {
   color: #606c71;
   cursor: not-allowed;
 }
 
-.btn-bar > input.btn {
+input.btn {
   color: #606c71;
   field-sizing: content;
 }
 
-.btn-bar > input.btn[type="number"]::-webkit-outer-spin-button,
-.btn-bar > input.btn[type="number"]::-webkit-inner-spin-button {
+input.btn[type="number"]:not(:focus-visible)::-webkit-outer-spin-button,
+input.btn[type="number"]:not(:focus-visible)::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
-.btn-bar > input.btn[type="number"] {
+input.btn[type="number"] {
   -moz-appearance: textfield;
 }
 

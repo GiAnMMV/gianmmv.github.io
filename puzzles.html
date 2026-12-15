@@ -196,19 +196,13 @@ permalink: /puzzles/
     input.placeholder = text;
     
     input.addEventListener('keydown', e => {
-      if ((e.key === 'Enter' || e.keyCode === 13) && e.target.value) {
+      if ((e.key === 'Enter' || e.keyCode === 13)) {
         e.preventDefault();
+        if (!e.target.value) {
+          e.target.blur(); return;
+        }
         onEnter(e);
       }
-    });
-
-    input.addEventListener('input', e => {
-      if (e.target.validity.rangeUnderflow)
-        e.target.value = e.target.min;
-      else if (e.target.validity.rangeOverflow)
-        e.target.value = e.target.max;
-      else if (!e.target.validity.valid)
-        e.preventDefault();
     });
 
     input.addEventListener('focus', e => {
