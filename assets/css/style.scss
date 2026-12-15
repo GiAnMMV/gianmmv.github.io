@@ -85,6 +85,10 @@
   margin-top: auto;
 }
 
+.btn-bar > .btn:hover {
+  background-color: #e9ecef;
+}
+
 .btn.active {
   z-index: 1;
   color: #fff;
