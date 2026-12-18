@@ -193,8 +193,9 @@
   "christmas-present": {
     "id": "000WMK",
     "img_id": "0016X4",
-    "codedescr_en": "",
-    "code": "",
+    "codedescr": "Zeile 8, von links nach rechts.",
+    "codedescr_en": "Row 8, left to right.",
+    "code": "587231964",
     "date": "",
     "labels": [
       4

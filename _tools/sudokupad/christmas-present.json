@@ -36,11 +36,9 @@
     }
   ],
   "overlays": [
-    {"center": [5, 0.5], "width": 0.33, "height": 0.33, "rounded": true, "backgroundColor": "#000000"},
     {"center": [8.5, 4], "width": 0.33, "height": 0.33, "rounded": true, "backgroundColor": "#000000"},
     {"center": [0.5, 3], "width": 0.33, "height": 0.33, "rounded": true, "backgroundColor": "#000000"},
     {"center": [5.5, 4], "width": 0.33, "height": 0.33, "rounded": true, "backgroundColor": "#000000"},
-    {"center": [5, 8.5], "width": 0.34, "height": 0.34, "thickness": 1.28, "rounded": true, "backgroundColor": "#FFFFFF", "borderColor": "#000000"},
     {"center": [8.5, 5], "width": 0.34, "height": 0.34, "thickness": 1.28, "rounded": true, "backgroundColor": "#FFFFFF", "borderColor": "#000000"},
     {"center": [0.5, 6], "width": 0.34, "height": 0.34, "thickness": 1.28, "rounded": true, "backgroundColor": "#FFFFFF", "borderColor": "#000000"},
     {"center": [5.5, 5], "width": 0.34, "height": 0.34, "thickness": 1.28, "rounded": true, "backgroundColor": "#FFFFFF", "borderColor": "#000000"}

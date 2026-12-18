@@ -1,9 +1,9 @@
 ---
 title: Christmas Present
 creation_date: "2026-12-18"
-difficulty: 1
+difficulty: 2
 order: 67
-sudokupad_url: https://sudokupad.app/onvpjnhhmd
+sudokupad_url: https://sudokupad.app/itgu8dpcrb
 lmd_id: 000WMK
 rules: |-
   - **Classic Sudoku:** Every row, column and 3x3 box must contain every number from 1 to 9.
