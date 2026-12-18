@@ -238,7 +238,7 @@ function addSolutionToSvg(slug) {
   const solution = puzzle.metadata.solution;
   const w = puzzle.cells[0].length;
 
-  const res = ['', '', '  <g id="solution" text-anchor="middle" dominant-baseline="central" font-size=".8" font-family="Arial, Helvetica, sans-serif" fill="#1d6ae5" visibility="hidden">'];
+  const res = ['', '', '  <g id="solution" text-anchor="middle" dominant-baseline="central" font-size=".8" fill="#1d6ae5" visibility="hidden">'];
   [...solution].forEach((v, i) => {
     const x = i % w, y = Math.floor(i / w);
     if (puzzle.cells[y][x].value) return;

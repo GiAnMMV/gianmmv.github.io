@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-.02 -.02 9.04 9.04" width="832px" height="832px">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-.02 -.02 9.04 9.04" width="832px" height="832px" font-family="Arial, Helvetica, sans-serif">
   <defs>
     <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="1.4" markerHeight="1.4" refX=".63" refY=".7" orient="auto">
       <path stroke="#aaa" stroke-width=".05" fill="none" stroke-linejoin="miter" d="M.3825.9475.63.7.3825.4525"/>
@@ -60,7 +60,7 @@
     M.5 3.84A.16.16 0 11.5 4.16.16.16 0 11.5 3.84
   "/>
 
-  <g text-anchor="middle" dominant-baseline="central" stroke="#000" stroke-width=".015625" stroke-linejoin="round" font-size=".38125" font-family="Arial, Helvetica, sans-serif">
+  <g text-anchor="middle" dominant-baseline="central" stroke="#000" stroke-width=".015625" stroke-linejoin="round" font-size=".38125">
     <text x=".5" y="4" transform="rotate(90 .5 4)">&gt;</text>
     <text x="8.5" y="5" transform="rotate(90 8.5 5)">&lt;</text>
     <text x="2.5" y="6" transform="rotate(90 2.5 6)">&gt;</text>
@@ -75,9 +75,9 @@
     <text x="2" y="6.5">&gt;</text>
   </g>
 
-  <text text-anchor="middle" dominant-baseline="central" font-size=".8" font-family="Arial, Helvetica, sans-serif" x="4.5" y="4.5">7</text>
+  <text text-anchor="middle" dominant-baseline="central" font-size=".8" x="4.5" y="4.5">7</text>
 
-  <g id="solution" text-anchor="middle" dominant-baseline="central" font-size=".8" font-family="Arial, Helvetica, sans-serif" fill="#1d6ae5" visibility="hidden">
+  <g id="solution" text-anchor="middle" dominant-baseline="central" font-size=".8" fill="#1d6ae5" visibility="hidden">
     <text x="0.5" y="0.5">2</text>
     <text x="1.5" y="0.5">4</text>
     <text x="2.5" y="0.5">9</text>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-.02 -.02 9.04 9.04" width="832px" height="832px">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-.02 -.02 9.04 9.04" width="832px" height="832px" font-family="Arial, Helvetica, sans-serif">
   <path fill="#fff" d="M0 0h9v9H0z"/>
 
   <path d="M1 0V9M2 0V9M4 0V9M5 0V9M7 0V9M8 0V9M0 1H9M0 2H9M0 4H9M0 5H9M0 7H9M0 8H9Z" stroke="#000" stroke-width=".015625" fill="none"/>
@@ -27,13 +27,13 @@
   <circle r=".165" cx="1.5" cy="7"/>
   <circle r=".165" cx="7.5" cy="2"/>
 
-  <g text-anchor="middle" dominant-baseline="central" font-size=".8" font-family="Arial, Helvetica, sans-serif">
+  <g text-anchor="middle" dominant-baseline="central" font-size=".8">
     <text x="1.5 6.5" y="2.5">98</text>
     <text x="3.5 4.5 5.5" y="4.5">987</text>
     <text x="2.5 7.5" y="6.5">87</text>
   </g>
 
-  <g id="solution" text-anchor="middle" dominant-baseline="central" font-size=".8" font-family="Arial, Helvetica, sans-serif" fill="#1d6ae5" visibility="hidden">
+  <g id="solution" text-anchor="middle" dominant-baseline="central" font-size=".8" fill="#1d6ae5" visibility="hidden">
     <text x="0.5" y="0.5">4</text>
     <text x="1.5" y="0.5">8</text>
     <text x="2.5" y="0.5">3</text>

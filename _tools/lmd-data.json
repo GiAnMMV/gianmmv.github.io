@@ -190,6 +190,21 @@
       "Sudoku"
     ]
   },
+  "christmas-present": {
+    "id": "000WMK",
+    "img_id": "0016X4",
+    "codedescr_en": "",
+    "code": "",
+    "date": "",
+    "labels": [
+      4
+    ],
+    "tags": [
+      "German Whispers (Variant)",
+      "Kropki",
+      "Parity (Theme)"
+    ]
+  },
   "connections": {
     "id": "000VOA",
     "img_id": "0015U2",
