@@ -34,6 +34,11 @@
       font-size: 1rem;
       margin-bottom: 1rem;
   }
+
+  .btn+.btn {
+    margin-top: 0;
+    margin-left: .5rem;
+  }
 }
 
 .btn {
@@ -49,10 +54,14 @@
   margin-bottom: 0;
 }
 
-.btn:hover{
+.btn:hover {
   background-color: #e9ecef;
   color: #0056b3;
   text-decoration: none;
+}
+
+.btn+.btn {
+  margin-left: .5rem;
 }
 
 .btn.primary {
@@ -101,12 +110,12 @@
   border-color: #004085;
 }
 
-.btn.disabled {
+.btn:disabled {
   color: #606c71;
   cursor: not-allowed;
 }
 
-input.btn {
+.btn-bar > input.btn {
   color: #606c71;
   field-sizing: content;
 }
