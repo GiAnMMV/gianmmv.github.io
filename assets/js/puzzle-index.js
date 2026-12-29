@@ -443,15 +443,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     console.error("Loading error: ", error);
     window.location.replace('/puzzles/noscript/');
   }
-
-  maxPage = Math.ceil(puzzles.length / itemsPerPage);
-  changeItemsPerPage(urlParams.get("limit"));
-  changePage(urlParams.get("page"));
+  
   changeSortRule(urlParams.get("sort"));
   changeSortOrder(urlParams.get("sort-order"));
   changeDifFilter(urlParams.get("dif"));
-  
   sortFilterPuzzles();
+  
+  changeItemsPerPage(urlParams.get("limit"));
+  maxPage = Math.ceil(puzzles.length / itemsPerPage) || 1;
+  changePage(urlParams.get("page"));
 
   pagination.update();
   updateCards();
