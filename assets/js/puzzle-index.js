@@ -458,4 +458,4 @@ document.addEventListener("DOMContentLoaded", async () => {
   sortBar.create();
   difBar.create();
   limitBar.create();
-});});
+});
