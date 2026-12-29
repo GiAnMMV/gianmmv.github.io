@@ -1,58 +1,15 @@
+---
+---
 const ITEMS_PER_PAGE_DEFAULT = 10;
 const PAGE_DEFAULT = 1;
 const SORT_RULE_DEFAULT = 'date';
 const SORT_ORDER_DEFAULT = 'desc';
-
-const puzzles = [];
+const DIF_FILTER_DEFAULT = '';
+const PUZZLES = [];
 
 function updateURL() {
   const uri = urlParams.toString();
   window.history.replaceState({}, '', window.location.pathname + (uri ? "?" + uri : ""));
-}
-
-function paginate(current, max) {
-  if (!current || !max) return null;
-
-  current = Math.max(1, Math.min(current, max));
-
-  let prev = current === 1 ? null : current - 1;
-  let next = current === max ? null : current + 1;
-
-  if (max <= 9) {
-    let items = [];
-    for (let i = 1; i <= max; i++) items.push(i);
-    return { current, prev, next, items };
-  }
-
-  let items = [1];
-
-  let left = Math.max(2, current - 2);
-  let right = Math.min(max - 1, current + 2);
-
-  if (current <= 4) {
-    right = Math.min(max - 1, 7);
-  } else if (current >= max - 3) {
-    left = Math.max(2, max - 6);
-  }
-
-  if (left === 3) left = 2;
-  if (right === max - 2) right = max - 1;
-
-  if (left > 2) {
-    items.push([2, left-1]);
-  }
-
-  for (let i = left; i <= right; i++) {
-    items.push(i);
-  }
-
-  if (right < max - 1) {
-    items.push([right+1, max-1]);
-  }
-
-  items.push(max);
-
-  return { current, prev, next, items };
 }
 
 function updateCards() {
@@ -79,7 +36,9 @@ function updateCards() {
 
   const p = document.getElementById('shown-puzzles-count');
   if (p) {
-    if (last - first === 1)
+    if (last === first)
+      p.innerText = 'No puzzles to show';
+    else if (last - first === 1)
       p.innerText = `Showing puzzle ${first+1} of ${puzzles.length}`;
     else
       p.innerText = `Showing puzzles ${first+1}-${last} of ${puzzles.length}`;
@@ -93,48 +52,142 @@ function changePage(p) {
   if (p > maxPage) p = maxPage;
 
   page = p;
-  if (p === 1) {
+  if (p === PAGE_DEFAULT) {
     urlParams.delete("page");
     return;
   }
   urlParams.set("page", p);
 }
 
-function createInput(min, max, text, onEnter) {
-  const input = document.createElement('input');
-  input.className = 'btn';
-  input.type = 'number';
-  input.min = min;
-  input.max = max;
-  input.placeholder = text;
-  
-  input.addEventListener('keydown', e => {
-    if ((e.key === 'Enter' || e.keyCode === 13)) {
-      e.preventDefault();
-      if (!e.target.value) {
-        e.target.blur(); return;
+function changeDifFilter(d, action) {
+  if (typeof d === 'string') {
+    if (action === 'toggle') {
+      if (difFilter.includes(d))
+        difFilter = difFilter.replaceAll(d, '');
+      else
+        difFilter += d;
+      difFilter = [...difFilter].sort().join('');
+    } else {
+      difFilter = '';
+      for (const i of '12345') {
+        if (d.includes(i))
+          difFilter += i;
       }
-      onEnter(e);
     }
-  });
-
-  input.addEventListener('focus', e => {
-    e.target.value = e.target.min;
-    e.target.select();
-  });
-
-  input.addEventListener('focusout', e => {
-    e.target.value = '';
-  });
-
-  return input;
+    if (difFilter === DIF_FILTER_DEFAULT)
+      urlParams.delete("dif");
+    else
+      urlParams.set("dif", difFilter);
+  }
 }
 
-function populatePaginationBar(bar, pagination) {
-  bar.replaceChildren();
-  if (maxPage <= 1) return;
+const NumberInput = (() => {
+  const enterHandlers = new WeakMap();
+  
+  const onKeydown = function (e) {
+    if ((e.key === 'Enter' || e.keyCode === 13)) {
+      e.preventDefault();
+      if (this.value) {
+        const onEnter = enterHandlers.get(this);
+        onEnter(e);
+      }
+      this.blur();
+    }
+  };
 
-  const addButton = (newPage, text = newPage, isActive = false) => {
+  const onFocus = function () {
+    this.value = this.min;
+    this.select();
+  };
+
+  const onFocusout = function () {
+    this.value = '';
+  };
+
+  function create(min, max, text, onEnter) {
+    const input = document.createElement('input');
+    input.className = 'btn';
+    input.type = 'number';
+    input.min = min;
+    input.max = max;
+    input.placeholder = text;
+    enterHandlers.set(input, onEnter);
+  
+    input.addEventListener('keydown', onKeydown);
+    input.addEventListener('focus', onFocus);
+    input.addEventListener('focusout', onFocusout);
+
+    return input;
+  }
+  
+  return { create };
+})();
+
+const pagination = (() => {
+  const topPag = document.getElementById('paginator-top');
+  const bottomPag = document.getElementById('paginator-bottom');
+  
+  function paginate(current, max) {
+    if (!current || !max) return null;
+
+    current = Math.max(1, Math.min(current, max));
+
+    let prev = current === 1 ? null : current - 1;
+    let next = current === max ? null : current + 1;
+
+    if (max <= 9) {
+      let items = [];
+      for (let i = 1; i <= max; i++) items.push(i);
+      return { current, prev, next, items };
+    }
+
+    let items = [1];
+
+    let left = Math.max(2, current - 2);
+    let right = Math.min(max - 1, current + 2);
+
+    if (current <= 4) {
+      right = Math.min(max - 1, 7);
+    } else if (current >= max - 3) {
+      left = Math.max(2, max - 6);
+    }
+
+    if (left === 3) left = 2;
+    if (right === max - 2) right = max - 1;
+
+    if (left > 2) {
+      items.push([2, left-1]);
+    }
+
+    for (let i = left; i <= right; i++) {
+      items.push(i);
+    }
+
+    if (right < max - 1) {
+      items.push([right+1, max-1]);
+    }
+
+    items.push(max);
+
+    return { current, prev, next, items };
+  }
+  
+  function applyPage(page) {
+    changePage(page);
+    updateURL();
+    updateCards();
+    update();
+  }
+  
+  const buttonOnClick = function (e) {
+    applyPage(e.target.dataset.page);
+  };
+
+  const inputOnEnter = function (e) {
+    applyPage(e.target.value);
+  };
+
+  function createButton(newPage, text = newPage, isActive = false) {
     const button = document.createElement('button');
     button.className = 'btn';
     button.innerText = text;
@@ -144,105 +197,87 @@ function populatePaginationBar(bar, pagination) {
     else if (newPage === null)
       button.disabled = true;
     else {
-      button.addEventListener("click", e => {
-        changePage(newPage);
-        updateURL();
-        updateCards();
-        updatePagination();
-      });
+      button.dataset.page = newPage;
+      button.addEventListener("click", buttonOnClick);
     }
 
-    bar.appendChild(button);
-  };
-
-  addButton(pagination.prev, '\u00AB');
-
-  for (const p of pagination.items) {
-    if (p === page)
-      addButton(p, p, true);
-    else if (typeof p === 'object')
-      bar.appendChild(createInput(p[0], p[1], '\u2026', e => {
-        changePage(e.target.value);
-        updateURL();
-        updateCards();
-        updatePagination();
-      }));
-    else
-      addButton(p);
+    return button;
   }
 
-  addButton(pagination.next, '\u00BB');
+  function populateBar(bar, pagination) {
+    bar.replaceChildren();
+    if (maxPage <= 1) return;
+
+    bar.appendChild(createButton(pagination.prev, '\u00AB'));
+
+    for (const p of pagination.items) {
+      if (p === page)
+        bar.appendChild(createButton(p, p, true));
+      else if (typeof p === 'object')
+        bar.appendChild(NumberInput.create(p[0], p[1], '\u2026', inputOnEnter));
+      else
+        bar.appendChild(createButton(p));
+    }
+
+    bar.appendChild(createButton(pagination.next, '\u00BB'));
+  }
+
+  function update() {
+    if (!topPag || !bottomPag) return;
+    
+    maxPage = Math.ceil(puzzles.length / itemsPerPage) || 1;
+
+    const pagination = paginate(page, maxPage);
+    populateBar(topPag, pagination);
+    populateBar(bottomPag, pagination);
+  }
+  
+  return { update };
+})();
+
+function changeSortRule(rule) {
+  if (rule !== 'date' && rule !== 'name')
+    rule = SORT_RULE_DEFAULT;
+  
+  if (rule === SORT_RULE_DEFAULT)
+    urlParams.delete("sort");
+  else
+    urlParams.set("sort", rule);
+  sortRule = rule;
 }
 
-function updatePagination() {
-  const topPag = document.getElementById('paginator-top');
-  const bottomPag = document.getElementById('paginator-bottom');
-  if (!topPag || !bottomPag) return;
-
-  const pagination = paginate(page, maxPage);
-  populatePaginationBar(topPag, pagination);
-  populatePaginationBar(bottomPag, pagination);
+function changeSortOrder(order) {
+  if (order !== 'asc' && order !== 'desc')
+    order = SORT_ORDER_DEFAULT;
+  
+  if (order === SORT_ORDER_DEFAULT)
+    urlParams.delete("sort-order");
+  else
+    urlParams.set("sort-order", order);
+  sortOrder = order;
 }
 
-function sortPuzzles(rule, order) {
-  RULE: for (let i=0; i<3; i++) {
-    switch (rule) {
-      case "date":
-        puzzles.sort((a, b) => a[4] - b[4]);
-        break;
-      case "name":
-        puzzles.sort((a, b) => a[1].localeCompare(b[1]));
-        break;
-      default:
-        if (i === 0)
-          rule = sortRule;
-        else
-          rule = SORT_RULE_DEFAULT;
-        continue RULE;
-    }
-
-    if (rule === SORT_RULE_DEFAULT)
-      urlParams.delete("sort");
-    else
-      urlParams.set("sort", rule);
-    sortRule = rule;
-
-    break RULE;
+function sortFilterPuzzles() {
+  switch (sortRule) {
+    case "date":
+      puzzles = PUZZLES.toSorted((a, b) => a[4] - b[4]);
+      break;
+    case "name":
+      puzzles = PUZZLES.toSorted((a, b) => a[1].localeCompare(b[1]));
   }
 
-  ORDER: for (let i=0; i<3; i++) {
-    switch (order) {
-      case "asc":
-        break;
-      case "desc":
-        puzzles.reverse();
-        break;
-      default:
-        if (i === 0)
-          order = sortOrder;
-        else
-          order = SORT_ORDER_DEFAULT;
-        continue ORDER;
-    }
+  if (sortOrder === 'desc')
+    puzzles.reverse();
 
-    if (order === SORT_ORDER_DEFAULT)
-      urlParams.delete("sort-order");
-    else
-      urlParams.set("sort-order", order);
-    sortOrder = order;
-
-    break ORDER;
-  }
+  if (difFilter)
+    puzzles = puzzles.filter(p => difFilter.includes(p[5]));
 }
 
 function changeItemsPerPage(l) {
-  if (l === 'max')
-    maxPage = 1;
-  else {
+  if (l !== 'max') {
     l = parseInt(l);
-    if (isNaN(l)) return;
+    if (isNaN(l)) l = ITEMS_PER_PAGE_DEFAULT;
     if (l < 1) l = 1;
-    maxPage = Math.ceil(puzzles.length / l);
   }
   if (l === ITEMS_PER_PAGE_DEFAULT)
     urlParams.delete("limit");
@@ -251,62 +286,150 @@ function changeItemsPerPage(l) {
   itemsPerPage = l;
 }
 
-function updateLimitBar() {
+const limitBar = (() => {
   const bar = document.getElementById('limit-selector');
-  if (!bar) return;
-
-  const generateLimitButton = (v, n = null) => {
-    if (n === null) n = v;
-    const active = itemsPerPage === v;
-
-    const button = document.createElement('button');
-    button.className = 'btn';
-    button.innerText = n;
-    if (active)
-      button.classList.add('active');
-    else {
-      button.addEventListener("click", (e) => {
-        changeItemsPerPage(v);
-        changePage(1);
-        updateURL();
-        updateLimitBar();
-        updateCards();
-        updatePagination();
-      });
-    }
-
-    return button;
-  };
-
-  const values = [10, 20, 50];
-  if (!values.includes(itemsPerPage) && itemsPerPage !== 'max') {
-    values.push(itemsPerPage);
-    values.sort((a, b) => a - b);
-  }
-
-  bar.replaceChildren();
-
-  for (const v of values) {
-    bar.appendChild(generateLimitButton(v));
-  }
-  bar.appendChild(generateLimitButton('max', "Show All"));
-  bar.appendChild(createInput(1, puzzles.length, 'Other', e => {
-    changeItemsPerPage(e.target.value);
+  
+  function applyLimit(limit) {
+    changeItemsPerPage(limit);
     changePage(1);
     updateURL();
-    updateLimitBar();
+    update();
     updateCards();
-    updatePagination();
-  }));
-}
+    pagination.update();
+  }
+
+  const buttonOnClick = function (e) {
+    if (e.target.classList.contains('active')) return;
+    applyLimit(e.target.dataset.limit);
+  }
+  
+  const inputOnKeydown = function (e) {
+    applyLimit(e.target.value);
+  }
+
+  function create() {
+    if (!bar) return;
+    
+    bar.querySelectorAll('button')
+      .forEach(button => {
+        button.addEventListener("click", buttonOnClick);
+      });
+    bar.appendChild(NumberInput.create(1, puzzles.length, 'Other', inputOnKeydown));
+    
+    update();
+  }
+
+  function update() {
+    if (!bar) return;
+    
+    bar.querySelectorAll('button')
+      .forEach(button => {
+        if (button.dataset.limit == itemsPerPage)
+          button.classList.add('active');
+        else
+          button.classList.remove('active');
+      });
+  }
+  
+  return { create };
+})();
+
+const sortBar = (() => {
+  const ruleBar = document.getElementById('sort-manager-rule');
+  const orderBar = document.getElementById('sort-manager-order');
+  
+  function applySort(e, change) {
+    if (e.target.classList.contains('active'))
+      return;
+    const v = e.target.dataset.value;
+    changePage(1);
+    change(v);
+    sortFilterPuzzles();
+    updateURL();
+    updateCards();
+    pagination.update();
+    update();
+  }
+  
+  const ruleButtonOnClick = e => {
+    applySort(e, changeSortRule);
+  };
+  
+  const orderButtonOnClick = e => {
+    applySort(e, changeSortOrder);
+  };
+  
+  function update() {
+    for (const button of ruleBar.children) {
+      if (button.dataset.value === sortRule)
+        button.classList.add('active');
+      else
+        button.classList.remove('active');
+    }
+    
+    for (const button of orderBar.children) {
+      if (button.dataset.value === sortOrder)
+        button.classList.add('active');
+      else
+        button.classList.remove('active');
+    }
+  }
+
+  function create() {
+    for (const button of ruleBar.children) {
+      button.addEventListener('click', ruleButtonOnClick);
+    }
+    for (const button of orderBar.children) {
+      button.addEventListener('click', orderButtonOnClick);
+    }
+    update();
+  }
+  
+  return { create };
+})();
+
+const difBar = (() => {
+  const bar = document.getElementById('filter-difficulty');
+  
+  const buttonOnClick = e => {
+    changeDifFilter(e.target.dataset.dif, 'toggle');
+    
+    sortFilterPuzzles();
+    changePage(1);
+    updateURL();
+    update();
+    updateCards();
+    pagination.update();
+  };
+  
+  function create() {
+    for (const button of bar.querySelectorAll('.btn')) {
+      button.addEventListener('click', buttonOnClick);
+    }
+    update();
+  }
+  
+  function update() {
+    for (const button of bar.querySelectorAll('.btn')) {
+      if (difFilter.includes(button.dataset.dif))
+        button.classList.add('active');
+      else
+        button.classList.remove('active');
+    }
+  }
+  
+  return { create };
+})();
 
 const urlParams = new URLSearchParams(window.location.search);
 
+let puzzles = [];
 let itemsPerPage = ITEMS_PER_PAGE_DEFAULT;
 let maxPage;
 let page = PAGE_DEFAULT;
 let sortRule = SORT_RULE_DEFAULT;
 let sortOrder = SORT_ORDER_DEFAULT;
+let difFilter = DIF_FILTER_DEFAULT;
 
 document.addEventListener("DOMContentLoaded", async () => {
   try {
@@ -315,7 +438,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (!response.ok)
       throw new Error("Network error: " + response.status);
 
-    puzzles.push(...(await response.json()));
+    PUZZLES.push(...(await response.json()));
   } catch (error) {
     console.error("Loading error: ", error);
     window.location.replace('/puzzles/noscript/');
@@ -324,58 +447,15 @@ document.addEventListener("DOMContentLoaded", async () => {
   maxPage = Math.ceil(puzzles.length / itemsPerPage);
   changeItemsPerPage(urlParams.get("limit"));
   changePage(urlParams.get("page"));
-  sortPuzzles(urlParams.get("sort"), urlParams.get("sort-order"));
+  changeSortRule(urlParams.get("sort"));
+  changeSortOrder(urlParams.get("sort-order"));
+  changeDifFilter(urlParams.get("dif"));
+  
+  sortFilterPuzzles();
 
-  updatePagination();
+  pagination.update();
   updateCards();
-
-  {
-    const isActive = (p, v) => {
-      return (
-        (p === "sort" && sortRule === v) ||
-        (p === "sort-order" && sortOrder === v)
-      );
-    }
-
-    const generateSortButton = (p, v, n) => {
-      const active = isActive(p, v);
-
-      const button = document.createElement('button');
-      button.className = 'btn';
-      if (active) button.classList.add('active');
-      button.innerText = n;
-      button.addEventListener("click", (e) => {
-        if (isActive(p, v))
-          return;
-        changePage(1);
-        sortPuzzles(p === "sort" && v, p === "sort-order" && v);
-        updateURL();
-        updateCards();
-        updatePagination();
-
-        button.parentElement.querySelectorAll('.btn').forEach(item => item.classList.remove('active'));
-        button.classList.add("active");
-      });
-
-      return button;
-    };
-
-    const mainDiv = document.createElement("div");
-    mainDiv.style.display = "flex";
-    mainDiv.style.justifyContent = "space-between";
-    mainDiv.style.alignItems = "center";
-    mainDiv.style.flexWrap = "wrap";
-    {
-      const bar = document.getElementById('sort-manager-type');
-      bar.appendChild(generateSortButton("sort", "date", "Date"));
-      bar.appendChild(generateSortButton("sort", "name", "Name"));
-    }
-    {
-      const bar = document.getElementById('sort-manager-order');
-      bar.appendChild(generateSortButton("sort-order", "asc", "Ascending \u2197"));
-      bar.appendChild(generateSortButton("sort-order", "desc", "Descending \u2198"));
-    }
-  }
-
-  updateLimitBar();
-});
+  sortBar.create();
+  difBar.create();
+  limitBar.create();
+});});

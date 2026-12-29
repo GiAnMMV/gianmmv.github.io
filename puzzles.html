@@ -18,6 +18,29 @@ permalink: /puzzles/
       grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
     }
   }
+---
+layout: default
+subsite_title: GiAnMMV's Puzzles
+description: Here you can find all the puzzles I created thus far. More to come!
+permalink: /puzzles/
+---
+
+<noscript>
+  <meta http-equiv="refresh" content="0;url=/puzzles/noscript/">
+</noscript>
+<style>
+  .puzzle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  @media screen and (max-width: 42em) {
+    .puzzle-grid {
+      grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    }
+  }
 
   .puzzle-card {
     display: flex;
@@ -70,33 +93,40 @@ permalink: /puzzles/
 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
   <div>
     <span>Sort by </span>
-    <span id="sort-manager-type" class="btn-bar" style="display: inline-flex;"></span>
+    <span id="sort-manager-rule" class="btn-bar" style="display: inline-flex;">
+      <button class="btn" data-value="date">Date</button>
+      <button class="btn" data-value="name">Name</button>
+    </span>
   </div>
   <div>
     <span>Order: </span>
-    <span id="sort-manager-order" class="btn-bar" style="display: inline-flex;"></span>
+    <span id="sort-manager-order" class="btn-bar" style="display: inline-flex;">
+      <button class="btn" data-value="asc">Ascending &#x2197;</button>
+      <button class="btn" data-value="desc">Descending &#x2198;</button>
+    </span>
   </div>
-  <!--div>
+  <div>
     <span>Difficulty: </span>
     <span id="filter-difficulty" style="display: inline-flex;">
-      <button class="btn" data-val="1">1</button>
-      <button class="btn" data-val="2">2</button>
-      <button class="btn" data-val="3">3</button>
-      <button class="btn" data-val="4">4</button>
-      <button class="btn" data-val="5">5</button>
+      <button class="btn" data-dif="1">1</button>
+      <button class="btn" data-dif="2">2</button>
+      <button class="btn" data-dif="3">3</button>
+      <button class="btn" data-dif="4">4</button>
+      <button class="btn" data-dif="5">5</button>
     </span>
-  </div-->
+  </div>
 </div>
 <div id="puzzle-container" class="puzzle-grid" style="margin-top: 1rem;"></div>
 <p id="shown-puzzles-count"></p>
 <div>
   <span>Puzzles per page: </span>
-  <span id="limit-selector" class="btn-bar" style="display: inline-flex;"></span>
+  <span id="limit-selector" class="btn-bar" style="display: inline-flex;">
+    <button class="btn" data-limit="10">10</button>
+    <button class="btn" data-limit="20">20</button>
+    <button class="btn" data-limit="50">50</button>
+    <button class="btn" data-limit="max">Show All</button>
+  </span>
 </div>
 <span id="paginator-bottom" class="btn-bar" style="margin-top: 1rem;"></span>
-
-<noscript>
-  <meta http-equiv="refresh" content="0;url=/puzzles/noscript/">
-</noscript>
 
 <script src="/assets/js/puzzle-index.js"></script>
