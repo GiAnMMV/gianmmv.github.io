@@ -507,6 +507,22 @@
       "Sudoku"
     ]
   },
+  "new-year-s-eve-2027": {
+    "id": "000WU6",
+    "img_id": "001773",
+    "codedescr": "Spalte 9, von oben nach unten.",
+    "codedescr_en": "Column 9, top to bottom.",
+    "code": "264795318",
+    "date": "2026-12-31 20:27:00",
+    "labels": [
+      4
+    ],
+    "tags": [
+      "German Whispers (Variant)",
+      "Kropki",
+      "Sudoku"
+    ]
+  },
   "nine-ate-seven-the-revenge-of-nine": {
     "id": "000VW6",
     "img_id": "00160Y",
